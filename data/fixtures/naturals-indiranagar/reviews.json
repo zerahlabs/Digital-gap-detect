@@ -1,0 +1,34 @@
+{
+  "platforms": {
+    "google": {
+      "rating": 4.7,
+      "count": 612
+    },
+    "justdial": {
+      "rating": 4.6,
+      "count": 188
+    },
+    "facebook": {
+      "rating": 4.8,
+      "count": 61
+    }
+  },
+  "response_rate_pct": 92,
+  "review_velocity_per_month": 22,
+  "unanswered_count": 4,
+  "competitor_avg_rating": 4.4,
+  "themes": {
+    "positive": [
+      "hygiene",
+      "friendly staff",
+      "colour results"
+    ],
+    "negative": [
+      "weekend wait"
+    ]
+  },
+  "review_generation": {
+    "whatsapp_sequence": true,
+    "qr_at_billing": true
+  }
+}

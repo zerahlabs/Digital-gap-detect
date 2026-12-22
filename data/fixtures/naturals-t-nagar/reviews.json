@@ -1,0 +1,30 @@
+{
+  "platforms": {
+    "google": {
+      "rating": 4.1,
+      "count": 240
+    },
+    "justdial": {
+      "rating": 4.0,
+      "count": 96
+    }
+  },
+  "response_rate_pct": 58,
+  "review_velocity_per_month": 7,
+  "unanswered_count": 38,
+  "competitor_avg_rating": 4.4,
+  "themes": {
+    "positive": [
+      "value for money",
+      "location"
+    ],
+    "negative": [
+      "waiting time",
+      "upselling"
+    ]
+  },
+  "review_generation": {
+    "whatsapp_sequence": false,
+    "qr_at_billing": false
+  }
+}

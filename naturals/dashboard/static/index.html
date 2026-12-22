@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naturals · Digital Governance</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">🌿</div>
+    <div>
+      <strong>Naturals · Digital Governance</strong>
+      <span class="sub" id="mother-line">mother account · loading…</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="live" id="live-dot" title="SSE task stream"><i></i> live</span>
+    <span class="backend" id="backend-chip">—</span>
+    <button class="btn primary" id="run-btn">▶ Run network audit</button>
+  </div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<nav class="tabs" id="tabs">
+  <button class="tab-btn active" data-tab="network">🌐 Network</button>
+  <button class="tab-btn" data-tab="ops">⚙️ Operations <span class="badge" id="ops-badge"></span></button>
+  <button class="tab-btn" data-tab="agents">🤖 Sub-agents</button>
+  <button class="tab-btn" data-tab="automation">🛰️ Automation</button>
+</nav>
+
+<main>
+
+  <!-- ══════════════════ NETWORK ══════════════════ -->
+  <section class="tab active" id="tab-network">
+    <div class="net-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Child outlets</h2>
+          <div class="filters" id="city-filters"></div>
+        </div>
+        <div class="outlet-grid" id="outlet-grid"><div class="empty">loading…</div></div>
+      </div>
+      <div class="side">
+        <div class="panel">
+          <h2>Why is the network underperforming?</h2>
+          <div id="net-rootcauses" class="rc-list"><div class="empty">loading…</div></div>
+        </div>
+        <div class="panel">
+          <h2>Systemic issues <span class="hint">affect ≥40% of outlets</span></h2>
+          <div id="systemic" class="sys-list"></div>
+        </div>
+        <div class="panel">
+          <h2>Grade distribution</h2>
+          <div id="dist" class="dist"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ OPERATIONS ══════════════════ -->
+  <section class="tab" id="tab-ops">
+    <div class="ops-grid">
+      <div class="panel grow">
+        <div class="panel-head">
+          <h2>Live task stream</h2>
+          <div class="filters" id="task-filters">
+            <button class="chip active" data-f="all">all</button>
+            <button class="chip" data-f="core">core</button>
+            <button class="chip" data-f="specialist">specialists</button>
+            <button class="chip" data-f="governance">governance</button>
+            <button class="chip" data-f="failed">failed</button>
+          </div>
+        </div>
+        <div class="stream" id="stream"><div class="empty">waiting for events…</div></div>
+      </div>
+      <div class="panel side-runs">
+        <h2>Runs</h2>
+        <div id="runs" class="runs"></div>
+        <h2 class="mt">Store</h2>
+        <div id="store-stats" class="store-stats"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ SUB-AGENTS ══════════════════ -->
+  <section class="tab" id="tab-agents">
+    <div class="panel">
+      <h2>Pipeline — 3 core agents + supervisor + synthesis</h2>
+      <div class="pipeline" id="core-agents"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Summonable specialist sub-agents <span class="hint">mid-flight · rules or manual</span></h2>
+        <div class="summon-bar">
+          <select id="summon-outlet"></select>
+          <span class="hint">→</span>
+        </div>
+      </div>
+      <div class="spec-grid" id="specialists"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ AUTOMATION ══════════════════ -->
+  <section class="tab" id="tab-automation">
+    <div class="panel">
+      <h2>Marketing automation &amp; governance rules</h2>
+      <div class="hint" style="margin-bottom:14px">
+        Centralised policies evaluated on every run — mother account sets the
+        rules, child accounts execute.
+      </div>
+      <div class="rules" id="rules"></div>
+    </div>
+    <div class="panel">
+      <h2>Governance policies <span class="hint">from mother account</span></h2>
+      <div id="policies" class="policies"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════ SALON DRAWER ══════════════════ -->
+<div class="drawer-back" id="drawer-back" hidden>
+  <aside class="drawer" id="drawer">
+    <button class="x" id="drawer-close">✕</button>
+    <div id="drawer-body"><div class="empty">loading…</div></div>
+  </aside>
+</div>
+
+<div id="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

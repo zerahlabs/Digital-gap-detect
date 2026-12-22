@@ -49,7 +49,9 @@ def test_report_files_written(tmp_path):
 
     data = json.loads(paths["json"].read_text())
     assert data["overall_health_score"] == report.health.overall
-    assert "agents" in data and len(data["agents"]) == 3
+    assert "agents" in data and len(data["agents"]) >= 3
+    assert "digital_audit" in data["agents"] and "growth_strategy" in data["agents"]
+    assert "root_causes" in data
     md = paths["markdown"].read_text()
     assert "Digital Health Score" in md and "Growth Strategy" in md
     html = paths["html"].read_text()

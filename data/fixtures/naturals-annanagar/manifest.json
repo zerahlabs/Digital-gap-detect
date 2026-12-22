@@ -1,0 +1,18 @@
+{
+  "pages": {
+    "www.naturalsalon.com/annanagar": "site.html",
+    "www.naturalsalon.com/annanagar/": "site.html",
+    "/annanagar": "site.html",
+    "/prices.html": "prices.html",
+    "/annanagar/prices.html": "prices.html",
+    "/robots.txt": "robots.txt",
+    "/sitemap.xml": "sitemap.xml",
+    "greentrends.in": "greentrends.html",
+    "toniandguy.in": "toniandguy.html",
+    "looksalon.in": "looksalon.html",
+    "/faq.html": "faq.html",
+    "/annanagar/faq.html": "faq.html",
+    "/areas.html": "areas.html",
+    "/annanagar/areas.html": "areas.html"
+  }
+}

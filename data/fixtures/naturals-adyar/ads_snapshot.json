@@ -1,0 +1,59 @@
+{
+  "our_ads": {
+    "google_ads_active": true,
+    "meta_ads_active": true,
+    "conversion_tracking_confirmed": true,
+    "brand_keywords_defended": true,
+    "creative_last_updated_days": 18
+  },
+  "our_monthly_est_spend_band": "\u20b918k-25k",
+  "competitor_monthly_est_spend": {
+    "Green Trends": 46000,
+    "Toni&Guy": 58000
+  },
+  "google_serp_paid": [
+    {
+      "keyword": "naturals salon Adyar",
+      "advertiser": "Naturals Salon",
+      "advertiser_is_our_brand": true,
+      "slot": 1
+    },
+    {
+      "keyword": "salon in Adyar",
+      "advertiser": "Green Trends",
+      "advertiser_is_our_brand": false,
+      "slot": 2
+    },
+    {
+      "keyword": "best salon Chennai",
+      "advertiser": "Toni&Guy",
+      "advertiser_is_our_brand": false,
+      "slot": 1
+    }
+  ],
+  "meta_competitors": [
+    {
+      "name": "Green Trends",
+      "campaigns": 3,
+      "angles": [
+        "offer",
+        "bridal"
+      ]
+    },
+    {
+      "name": "Toni&Guy",
+      "campaigns": 2,
+      "angles": [
+        "premium",
+        "colour"
+      ]
+    }
+  ],
+  "justdial": {
+    "sponsored": true,
+    "sponsored_competitors": [
+      "Green Trends"
+    ]
+  },
+  "gbp_offer_posts_30d": 2
+}

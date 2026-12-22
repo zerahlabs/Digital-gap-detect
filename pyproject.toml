@@ -3,24 +3,35 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "salon-gap"
-version = "1.0.0"
-description = "Multi-agent digital gap detection for salons: digital health scores, hyperlocal SEO/AEO/GEO visibility and prioritised growth plans."
+name = "naturals-digital-gap"
+version = "2.0.0"
+description = "Multi-agent digital governance for salon networks: Temporal ops, Google ADK agents, MCP harnesses, hyperlocal ads intelligence and a mother-child governance UI."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Zerah Labs" }]
-keywords = ["salon", "seo", "aeo", "geo", "local-seo", "digital-audit", "agents"]
-dependencies = []            # stdlib-only by design: no runtime dependencies
+keywords = ["salon", "seo", "aeo", "geo", "ads", "agents", "temporal", "adk",
+            "mcp", "local-seo", "governance"]
+dependencies = [
+    "temporalio>=1.6.0",     # Temporal workflows/activities (ops layer)
+    "google-adk>=1.0.0",     # Google Agent Development Kit (agent layer)
+    "mcp>=2.0.0",            # Model Context Protocol server (AI harnesses)
+]
 
 [project.optional-dependencies]
-dev = ["pytest>=7"]
+dev = ["pytest>=7", "pyflakes"]
 
 [project.scripts]
+naturals-ops = "naturals.temporal_ops.runner:main"
+naturals-dashboard = "naturals.dashboard.server:main"
+naturals-mcp = "naturals.mcp_server:main"
 salon-gap = "salon_gap.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["salon_gap*"]
+include = ["salon_gap*", "naturals*"]
+
+[tool.setuptools.package-data]
+"naturals.dashboard" = ["static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

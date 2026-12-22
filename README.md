@@ -1,158 +1,164 @@
-# 🎯 Digital Gap Detect — AI agents for salons
+# 🌿 Naturals · Digital Gap Detect
 
-**Find the gaps between a salon's digital presence and the demand it's losing —
-then turn them into a prioritised plan.**
-
-A multi-agent analysis engine purpose-built for salons that spins up **3 sub-agents**
-per salon and synthesises their findings into one report
-(JSON · Markdown · HTML dashboard):
-
-| # | Sub-agent | Mission |
-|---|---|---|
-| 1 | **Digital Audit Agent** | Analyse each salon's digital presence (website, booking paths, NAP/listings, content, social), identify gaps and generate the **digital health score** (0–100, letter grade) |
-| 2 | **SEO, AEO & GEO Agent** | Monitor **hyperlocal discoverability** — search rankings for geo keywords, **answer-engine** readiness (ChatGPT/Gemini/Perplexity), **geo** signals (map pack, NAP, service areas), **AI visibility index** and **competitor performance** benchmarking |
-| 3 | **Growth Strategy Agent** | Synthesise both agents' findings into a de-duplicated, prioritised **now / 30 / 60 / 90-day action plan** with an urgency index and executive summary |
+**Multi-agent digital governance for a network of 1,000+ salons — mother–child
+accounts, Temporal operations, Google ADK agents, MCP harnesses, hyperlocal ads
+intelligence and a live governance UI. Runs fully local.**
 
 ```
-salon + fetcher
-     │
-     ├─► 1. DigitalAuditAgent ──── presence · gaps · HEALTH SCORE (0-100)
-     │            │  findings + gaps → shared Context
-     ├─► 2. SEOAEOGEOAgent ─────── rankings · AI visibility · competitors
-     │            │  consumes audit context
-     └─► 3. GrowthStrategyAgent ── priority plan · urgency · exec summary
-                  │
-                  ▼
-        SalonReport → output/<salon>_<date>.{json,md,html}
+┌ 3 core agents ────────────────┐   ┌ 5 summonable specialists ─────────┐
+│ 1️⃣ Digital Audit       → health score (0-100, 7 dims)               │
+│ 2️⃣ SEO · AEO · GEO     → rankings · AI visibility · competitors    │
+│ 3️⃣ Hyperlocal Ads      → tracking · SOV · brand theft · GBP offers │
+└──────────────┬──────────────┘   └──────────────┬────────────────────┘
+               ▼                                ▼
+        🧠 Supervisor ── mid-pipeline summons ──► ads-war · competitor ·
+               │                                   reputation · technical ·
+               ▼                                   content
+        🚀 Growth plan (now/30/60/90)  +  🔍 Root-Cause Engine (“why?”)
+               │
+               ▼
+   Temporal workflows  ·  LocalOperationRunner  ·  MCP  ·  ADK  ·  Dashboard
 ```
 
 ## Quick start
 
 ```bash
-# zero runtime dependencies — Python 3.9+ stdlib only
-python -m salon_gap run                 # analyse all salons in data/salons.json
-python -m salon_gap run --salon glow-up-studio
-python -m salon_gap run --live          # real HTTP fetches instead of fixtures
-python -m salon_gap run --out reports/  # custom output dir
+python -m venv .venv && .venv/bin/pip install -e ".[dev]"
+.venv/bin/python scripts/generate_outlet_fixtures.py   # idempotent demo data
+
+# 1 — run the network audit (auto-detects Temporal, falls back to local ops)
+.venv/bin/python -m naturals.temporal_ops.runner
+
+# 2 — open the governance dashboard (live preview also works in Arena)
+.venv/bin/python -m naturals.dashboard.server --port 8080
+
+# 3 — tests (fully offline)
+.venv/bin/pytest                      # 48 tests
 ```
 
-Run the test suite:
+Demo network: **Naturals HQ → 10 child outlets** across Chennai · Coimbatore ·
+Bengaluru · Madurai (2 × A-grade, 3 × B, 2 × E, 3 × F — a realistic spread).
+
+## The dashboard
+
+`http://localhost:8080` — four tabs:
+
+| Tab | Shows |
+|---|---|
+| 🌐 **Network** | KPI strip · child-outlet cards (grade, score, root causes, specialists) · *“Why is the network underperforming?”* · systemic issues · grade distribution |
+| ⚙️ **Operations** | **Live SSE task stream** (every agent/phase, statuses, timings) · run history with backend (temporal/local) · store stats |
+| 🤖 **Sub-agents** | Phase A→C pipeline cards + specialist summon board (pick outlet → Summon → watch the stream) |
+| 🛰️ **Automation** | Marketing-automation & governance rule board (schedules · thresholds · events, firing states, matched outlets) + mother-account policies |
+
+Click any outlet → drawer with: health gauge · **why-underperforming causal
+chains** · dimension bars · gaps by severity · hyperlocal rankings · ads panel
+(SOV war table, tracking tags) · competitor battlecards · action plan ·
+summon log (+ summon another specialist inline).
+
+## Operations — Temporal first, local by default
 
 ```bash
-python -m venv .venv && .venv/bin/pip install pytest
-.venv/bin/pytest          # 27 tests, fully offline
+temporal server start-dev                 # if you have the CLI
+python -m naturals.temporal_ops.runner    # auto → temporal when reachable
+python -m naturals.temporal_ops.runner --backend local   # force in-process
+python -m naturals.temporal_ops.runner --only naturals-adyar --concurrency 8
 ```
 
-Reports land in `output/`:
+* **Temporal backend:** `NetworkGovernanceWorkflow` (mother) fans out
+  `OutletPipelineWorkflow` children with bounded parallelism, starts
+  **dynamic `SpecialistWorkflow` children from runtime decisions**, exposes
+  `summon` signal + `progress` query, retries with backoff, aggregates
+  governance on completion.
+* **Local fallback:** `LocalOperationRunner` executes the *identical*
+  activity graph with the same retries/event stream — only the `backend`
+  column differs. That's why it runs in this sandbox with no server binary.
 
-```
-output/
-├── glow-up-studio_2026-12-22.html      ← dark dashboard w/ gauge, gaps, action plan
-├── glow-up-studio_2026-12-22.md        ← portable markdown report
-├── glow-up-studio_2026-12-22.json      ← full machine-readable result
-└── …
-```
+Task events land in SQLite (`output/state.db`) → the dashboard streams them.
 
-## What each agent actually checks
+## AI harnesses
 
-### 1️⃣ Digital Audit Agent → digital health score
+### MCP (Claude Code · Codex · Antigravity)
 
-Seven weighted dimensions (weights tuned for salons — *getting found* and
-*getting booked* outweigh technical polish):
-
-| Dimension | Weight | Checks (examples) |
-|---|---:|---|
-| Website | 20% | exists, HTTPS, mobile viewport, page weight, title, H1 |
-| Conversion | 20% | tap-to-call, WhatsApp click-to-chat, booking CTA/URL, contact form, map, opening hours |
-| Local presence | 20% | address + phone published, Google Business Profile, directory listings, LocalBusiness schema, NAP completeness |
-| SEO | 15% | meta description, canonical, robots.txt + sitemap, one-H1, image alts, internal linking |
-| Content & trust | 10% | services listed, pricing visible, photos, testimonials, about story |
-| AEO | 10% | FAQ content, FAQPage schema, machine-readable entity, answer blocks |
-| Social | 5% | Instagram/Facebook linked (site + record), sameAs |
-
-Every failed check becomes a **Gap** with `severity` (critical/major/minor),
-`effort` (low/medium/high), `score_impact` (recoverable points), evidence and a
-concrete recommendation — then `score = Σ dimension_score × weight`.
-
-### 2️⃣ SEO, AEO & GEO Agent → discoverability score
-
-* **SEO** — geo terms in title/description/H1/body, robots, sitemap, canonical, mobile/HTTPS
-* **AEO** — FAQ content + FAQPage JSON-LD, question-style headings, answer-first
-  opening copy, `llms.txt`
-* **GEO** — address/pincode on page, Google Maps embed, `geo` coordinates in
-  structured data, service-area coverage, NAP consistency
-* **AI visibility index (0–100)** — weighted factors: LocalBusiness schema,
-  geo coordinates, on-page NAP, FAQ markup/content, clear entity, `sameAs`,
-  `llms.txt` → graded *Invisible → Excellent*
-* **Hyperlocal rankings** — auto-generated keyword set
-  (`salon in <area>`, `salon near me`, `<service> in <city>`, …) scored by a
-  **pluggable RankingProvider**:
-  * `ModelledRankingProvider` (default, offline, deterministic) — positions
-    calibrated from observed on-page/local signals + stable per-keyword variance
-  * `SerpApiProvider` — interface stub for live SERP APIs (drop-in)
-* **Competitor performance** — each declared rival is fetched and scored on the
-  same 12-point quick-check rubric → benchmark table, *trailing the leader* gap,
-  *missing table-stakes* gap
-
-### 3️⃣ Growth Strategy Agent → action plan
-
-* de-duplicates + aliases overlapping gaps across agents
-* `priority = severity_impact / effort_cost` → sorted action items
-* horizon routing: critical & low-effort major → **now**, then **30 / 60 / 90 days**
-* **urgency index** (0–100), channels-at-risk breakdown, recoverable-points total
-* executive summary narrative woven from all three agents
-
-## Demo dataset
-
-`data/salons.json` ships with three Coimbatore salons spanning the spectrum:
-
-| Salon | Profile | Result (offline run) |
-|---|---|---|
-| **StyleCraft Unisex Salon** (Gandhipuram) | Optimised site, FAQ schema, map, llms.txt, booking | **96.7 · A** |
-| **Glow Up Studio** (R.S. Puram) | Decent site, missing FAQ/map/geo signals, trailing rivals | **82.6 · B**, 16 findings |
-| **Diva Beauty Parlour** (Peelamedu) | No website, no GBP, no social | **11.7 · F**, 4 critical |
-
-All backed by HTML fixtures under `data/fixtures/` so the full pipeline —
-including competitor benchmarking — runs **offline and reproducibly**.
-
-## Project layout
-
-```
-salon_gap/
-├── engine.py              # orchestrator: spins the 3 agents, assembles SalonReport
-├── models.py              # Salon · Gap · HealthScore · AgentResult · ActionItem …
-├── cli.py                 # `python -m salon_gap run`
-├── agents/
-│   ├── base.py            # SubAgent ABC + shared Context
-│   ├── audit.py           # 1️⃣ Digital Audit Agent
-│   ├── seo.py             # 2️⃣ SEO / AEO / GEO Agent
-│   └── growth.py          # 3️⃣ Growth Strategy Agent
-├── collectors/
-│   ├── fetcher.py         # HttpFetcher · FixtureFetcher (offline)
-│   ├── html_signals.py    # stdlib HTML signal extractor (JSON-LD, NAP, FAQ…)
-│   └── providers.py       # RankingProvider: modelled (default) | SERP API stub
-├── scoring/health.py      # weighted dimension → 0-100 health score builder
-└── report/render.py       # markdown + self-contained HTML dashboard
+```bash
+claude mcp add naturals -- python -m naturals.mcp_server     # Claude Code
 ```
 
-## Extending it
+Codex → `~/.codex/config.toml`:
 
-* **New check** — add a `b.check(dimension, key, passed)` + `Gap(...)` in the
-  relevant agent method; the score and plan pick it up automatically.
-* **New agent** — subclass `SubAgent`, implement `run(ctx)`, append it to
-  `SalonGapEngine.agents`. Results flow through `Context.prior` by name.
-* **Live rankings** — implement `RankingProvider.positions()` against your SERP
-  API and pass it to `SEOAEOGEOAgent(ranking_provider=…)`.
-* **Live mode** — `--live` swaps fixtures for `HttpFetcher` (timeouts, size
-  caps, UA, charset handling built in).
+```toml
+[mcp_servers.naturals]
+command = "python"
+args    = ["-m", "naturals.mcp_server"]
+```
 
-## Design principles
+12 tools including `get_root_causes` (*why underperforming*),
+`summon_sub_agent` (*mid-conversation specialist summon*) and
+`get_network_overview`. Full reference → [`docs/MCP.md`](docs/MCP.md).
 
-* **stdlib only** at runtime — no dependency drift, runs anywhere Python runs
-* **every network touch is a seam** (`Fetcher`, `RankingProvider`) → fully
-  testable offline, production-ready for live APIs
-* **explainable scoring** — every point traces back to a named check with evidence
-* **one finding, one action** — cross-agent de-duplication keeps plans honest
+### Google ADK (Antigravity / Gemini)
+
+```bash
+export GEMINI_API_KEY=...
+adk web naturals          # app: adk_app
+```
+
+`naturals_mother_governor` (root) + `digital_audit_analyst`,
+`discoverability_analyst`, `growth_strategist` sub-agents — all tools wrap the
+same deterministic engine, so ADK, MCP and the dashboard always agree.
+
+## What the analysis actually does
+
+**Real gaps** — 60+ named checks with evidence and exact fixes: HTTPS,
+viewport, booking CTA/WhatsApp, NAP completeness, GBP, LocalBusiness+geo
+schema, FAQ/FAQPage, llms.txt, area coverage, meta/canonical/robots/sitemap,
+testimonials, pricing, alt text, pixels/conversion tags, offer paths…
+
+**Hyperlocal** — auto keyword set (`salon in <area>`, `salon near me`,
+`<service> in <city>`…) via a pluggable `RankingProvider`
+(deterministic offline model calibrated on observed signals; SERP-API stub
+for live), map-pack readiness, AI visibility index (8 weighted factors).
+
+**Ads** — on-site tracking forensics + ads snapshots → ad-readiness score,
+**share-of-voice war table**, competitor spend bands, brand-keyword theft,
+GBP offer gaps, budget playbook (search/meta/directory split + KPI).
+
+**Advanced competitors** — battlecards per rival: 12-point site scoring +
+positioning/price-index/outlets profiles + ad intensity + threat model +
+*how-to-beat* moves.
+
+**Why underperforming** — Root-Cause Engine with 10 rules producing
+`chain (cause→effect) → evidence (numbers) → business impact → linked fixes`.
+
+## Architecture
+
+Full system design → [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+(layers, Temporal topology, mother-child model, scaling to 1,000+ outlets).
+
+```
+naturals/
+├── accounts.py          # MotherAccount · Outlet · Network
+├── governance.py        # aggregation · outliers · systemic · automation rules
+├── ops/                 # TaskStore (SQLite) · pipeline · LocalOperationRunner
+├── temporal_ops/        # workflows · activities · worker · runner (CLI)
+├── adk_app/             # Google ADK agents + tools
+├── mcp_server.py        # MCP stdio server (12 tools)
+└── dashboard/           # governance UI (stdlib HTTP + SSE)
+salon_gap/               # analysis engine
+├── agents/              # audit · seo_aeo_geo · growth · specialists · supervisor
+├── ads.py  rootcause.py # ads intelligence · why-underperforming
+├── collectors/          # fetchers (http/fixture) · html signals · providers
+├── scoring/ report/     # health score · md+html renderers
+scripts/generate_outlet_fixtures.py   # regenerates demo data
+```
+
+## Conventions
+
+* Reports → `output/<outlet>_<date>.{json,md,html}` (+ `network_governance_*.json`)
+* State → `output/state.db` (runs · tasks · summons · report index) — git-ignored
+* Live mode: `--live` swaps fixtures for real HTTP; SERP/ads/review providers
+  plug into the existing seams
+* Regenerate demo fixtures anytime: `python scripts/generate_outlet_fixtures.py`
 
 ---
-*Generated by Digital Gap Detect — Digital Audit · SEO/AEO/GEO · Growth Strategy*
+*Digital Audit · SEO/AEO/GEO · Hyperlocal Ads → Supervisor → Growth + Root Cause ·
+ Temporal · Google ADK · MCP · governance UI*

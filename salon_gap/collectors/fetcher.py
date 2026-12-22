@@ -136,13 +136,20 @@ class FixtureFetcher(Fetcher):
     and fall back to ``site.html`` for the salon's own domain.
     """
 
-    def __init__(self, root: Path | str):
+    def __init__(self, root: Path | str, shared_root: Path | str | None = None):
         super().__init__()
         self.root = Path(root)
+        self.shared_root = Path(shared_root) if shared_root else None
         self.manifest: Dict[str, Dict[str, str]] = {}
         mf = self.root / "manifest.json"
         if mf.exists():
             self.manifest = json.loads(mf.read_text(encoding="utf-8")).get("pages", {})
+        if self.shared_root:
+            smf = self.shared_root / "manifest.json"
+            if smf.exists():
+                shared_pages = json.loads(smf.read_text(encoding="utf-8")).get("pages", {})
+                # shared mappings sit below outlet-specific ones
+                self.manifest = {**shared_pages, **self.manifest}
 
     @staticmethod
     def _norm(url: str) -> str:
@@ -175,12 +182,16 @@ class FixtureFetcher(Fetcher):
         if not norm.endswith((".txt", ".xml")):
             candidates.append(self.root / "site.html")
 
-        for c in candidates:
-            if c.exists():
-                ctype = "text/plain" if c.suffix in (".txt", ".xml") else "text/html"
-                return FetchResult(
-                    ok=True, url=url, status=200,
-                    body=c.read_text(encoding="utf-8", errors="replace"),
-                    content_type=ctype,
-                )
+        for base in (self.root, self.shared_root):
+            if base is None:
+                continue
+            for c in candidates:
+                resolved = base / c.name
+                if resolved.exists():
+                    ctype = "text/plain" if resolved.suffix in (".txt", ".xml") else "text/html"
+                    return FetchResult(
+                        ok=True, url=url, status=200,
+                        body=resolved.read_text(encoding="utf-8", errors="replace"),
+                        content_type=ctype,
+                    )
         return FetchResult(ok=False, url=url, status=404, error="fixture not found")

@@ -140,6 +140,17 @@ class Gap:
         d["priority"] = self.priority
         return d
 
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "Gap":
+        return cls(
+            id=d["id"], title=d["title"], severity=Severity(d["severity"]),
+            channel=Channel(d["channel"]), description=d.get("description", ""),
+            recommendation=d.get("recommendation", ""),
+            effort=Effort(d.get("effort", "low")),
+            score_impact=float(d.get("score_impact", 0)),
+            evidence=list(d.get("evidence", [])),
+        )
+
 
 @dataclass
 class DimensionScore:
@@ -155,6 +166,12 @@ class DimensionScore:
 
     def to_dict(self) -> Dict[str, Any]:
         return dataclasses.asdict(self)
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "DimensionScore":
+        return cls(**{k: d[k] for k in
+                      ("key", "label", "score", "weight", "max_points",
+                       "points_awarded")}, checks=d.get("checks", {}))
 
 
 @dataclass
@@ -199,6 +216,15 @@ class HealthScore:
             "score_history_note": self.score_history_note,
             "dimensions": [d.to_dict() for d in self.dimensions],
         }
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "HealthScore":
+        return cls(
+            overall=d["overall"], grade=d["grade"], band=d["band"],
+            score_history_note=d.get("score_history_note", ""),
+            dimensions=[DimensionScore.from_dict(x)
+                        for x in d.get("dimensions", [])],
+        )
 
 
 @dataclass
@@ -248,6 +274,16 @@ class AgentResult:
             "errors": self.errors,
         }
 
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "AgentResult":
+        return cls(
+            agent=d.get("agent", ""), version=d.get("version", "1.0.0"),
+            findings=d.get("findings", {}),
+            gaps=[Gap.from_dict(g) for g in d.get("gaps", [])],
+            score=HealthScore.from_dict(d["score"]) if d.get("score") else None,
+            errors=list(d.get("errors", [])),
+        )
+
 
 @dataclass
 class ActionItem:
@@ -271,6 +307,62 @@ class ActionItem:
 
 
 @dataclass
+class RootCause:
+    """A causal explanation of *why* a salon is underperforming."""
+
+    id: str
+    title: str
+    category: str                     # demand | conversion | visibility | trust | competition | tracking
+    severity: Severity
+    chain: List[str] = field(default_factory=list)      # cause → effect steps
+    evidence: List[str] = field(default_factory=list)   # measured signals
+    business_impact: str = ""
+    confidence: float = 0.8           # 0-1
+    fixes: List[str] = field(default_factory=list)      # related gap ids
+
+    def to_dict(self) -> Dict[str, Any]:
+        d = dataclasses.asdict(self)
+        d["severity"] = self.severity.value
+        return d
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "RootCause":
+        return cls(
+            id=d["id"], title=d["title"], category=d.get("category", ""),
+            severity=Severity(d["severity"]), chain=list(d.get("chain", [])),
+            evidence=list(d.get("evidence", [])),
+            business_impact=d.get("business_impact", ""),
+            confidence=float(d.get("confidence", 0.8)),
+            fixes=list(d.get("fixes", [])),
+        )
+
+
+@dataclass
+class SummonRecord:
+    """Record of a specialist sub-agent summoned mid-pipeline."""
+
+    agent: str
+    reason: str
+    triggered_by: str                 # "supervisor" | "manual" | "mcp" | "adk"
+    duration_ms: int = 0
+    summary: str = ""
+    findings_count: int = 0
+
+    def to_dict(self) -> Dict[str, Any]:
+        return dataclasses.asdict(self)
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "SummonRecord":
+        return cls(
+            agent=d["agent"], reason=d.get("reason", ""),
+            triggered_by=d.get("triggered_by", "supervisor"),
+            duration_ms=int(d.get("duration_ms", 0)),
+            summary=d.get("summary", ""),
+            findings_count=int(d.get("findings_count", 0)),
+        )
+
+
+@dataclass
 class SalonReport:
     """The consolidated, end-to-end report for one salon."""
 
@@ -282,20 +374,49 @@ class SalonReport:
     growth: AgentResult
     executive_summary: str = ""
     overall_priority_score: float = 0.0
+    # extended pipeline (v2)
+    ads: Optional[AgentResult] = None
+    specialists: List[AgentResult] = field(default_factory=list)
+    root_causes: List[RootCause] = field(default_factory=list)
+    summon_log: List[SummonRecord] = field(default_factory=list)
+    run_id: str = ""
+
+    def agent_results(self) -> Dict[str, AgentResult]:
+        out = {
+            "digital_audit": self.audit,
+            "seo_aeo_geo": self.discoverability,
+            "growth_strategy": self.growth,
+        }
+        if self.ads:
+            out["hyperlocal_ads"] = self.ads
+        for s in self.specialists:
+            out[s.agent] = s
+        return out
+
+    def all_gaps(self) -> List[Gap]:
+        seen, out = set(), []
+        for res in self.agent_results().values():
+            for g in res.gaps:
+                if g.id not in seen:
+                    seen.add(g.id)
+                    out.append(g)
+        return out
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "salon": self.salon.to_dict(),
             "generated_at": self.generated_at,
+            "run_id": self.run_id,
             "overall_health_score": self.health.overall,
             "grade": self.health.grade,
             "band": self.health.band,
             "executive_summary": self.executive_summary,
             "overall_priority_score": self.overall_priority_score,
             "health": self.health.to_dict(),
+            "root_causes": [rc.to_dict() for rc in self.root_causes],
+            "summon_log": [s.to_dict() for s in self.summon_log],
+            "ads": self.ads.to_dict() if self.ads else None,
             "agents": {
-                "digital_audit": self.audit.to_dict(),
-                "seo_aeo_geo": self.discoverability.to_dict(),
-                "growth_strategy": self.growth.to_dict(),
+                name: res.to_dict() for name, res in self.agent_results().items()
             },
         }

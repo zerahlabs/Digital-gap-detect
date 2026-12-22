@@ -1,0 +1,18 @@
+{
+  "pages": {
+    "www.naturalsalon.com/rspuram": "site.html",
+    "www.naturalsalon.com/rspuram/": "site.html",
+    "/rspuram": "site.html",
+    "/prices.html": "prices.html",
+    "/rspuram/prices.html": "prices.html",
+    "/robots.txt": "robots.txt",
+    "/sitemap.xml": "sitemap.xml",
+    "greentrends.in": "greentrends.html",
+    "toniandguy.in": "toniandguy.html",
+    "looksalon.in": "looksalon.html",
+    "/faq.html": "faq.html",
+    "/rspuram/faq.html": "faq.html",
+    "/areas.html": "areas.html",
+    "/rspuram/areas.html": "areas.html"
+  }
+}

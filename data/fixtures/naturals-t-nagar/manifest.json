@@ -1,0 +1,18 @@
+{
+  "pages": {
+    "www.naturalsalon.com/t-nagar": "site.html",
+    "www.naturalsalon.com/t-nagar/": "site.html",
+    "/t-nagar": "site.html",
+    "/prices.html": "prices.html",
+    "/t-nagar/prices.html": "prices.html",
+    "/robots.txt": "robots.txt",
+    "/sitemap.xml": "sitemap.xml",
+    "greentrends.in": "greentrends.html",
+    "toniandguy.in": "toniandguy.html",
+    "looksalon.in": "looksalon.html",
+    "/faq.html": "faq.html",
+    "/t-nagar/faq.html": "faq.html",
+    "/areas.html": "areas.html",
+    "/t-nagar/areas.html": "areas.html"
+  }
+}

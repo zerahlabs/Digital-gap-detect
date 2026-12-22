@@ -44,10 +44,10 @@ class GrowthStrategyAgent(SubAgent):
         audit = ctx.prior.get("digital_audit")
         seo = ctx.prior.get("seo_aeo_geo")
 
+        # every prior agent contributes: core + ads + summoned specialists
         all_gaps: List[Gap] = []
-        for res in (audit, seo):
-            if res:
-                all_gaps.extend(res.gaps)
+        for res in ctx.prior.values():
+            all_gaps.extend(res.gaps)
 
         gaps = self._dedupe(all_gaps)
         actions = self._prioritise(salon, gaps, audit, seo)
@@ -73,6 +73,9 @@ class GrowthStrategyAgent(SubAgent):
             "estimated_points_recoverable": round(
                 sum(g.score_impact for g in gaps if g.is_actionable), 1
             ),
+            "specialists_summoned": [
+                k for k in ctx.prior if k.startswith("specialist.")
+            ],
             "executive_summary": summary,
         }
         return self._result(findings=findings, gaps=gaps, score=None)

@@ -1,0 +1,14 @@
+{
+  "pages": {
+    "www.naturalsalon.com/peek": "site.html",
+    "www.naturalsalon.com/peek/": "site.html",
+    "/peek": "site.html",
+    "/prices.html": "prices.html",
+    "/peek/prices.html": "prices.html",
+    "/robots.txt": "robots.txt",
+    "/sitemap.xml": "sitemap.xml",
+    "greentrends.in": "greentrends.html",
+    "toniandguy.in": "toniandguy.html",
+    "looksalon.in": "looksalon.html"
+  }
+}
