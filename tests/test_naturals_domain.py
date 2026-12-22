@@ -60,8 +60,18 @@ def test_report_roundtrip():
     assert rep.health.overall == data["overall_health_score"]
     assert rep.ads is not None and rep.ads.agent == "hyperlocal_ads"
     assert any(s.agent.startswith("specialist.") for s in rep.specialists)
-    assert rep.root_causes
+    # A-grade outlet: no *material* underperformance flagged → quiet list
+    assert isinstance(rep.root_causes, list)
     # re-serialise keeps the essentials
     again = rep.to_dict()
     assert again["overall_health_score"] == data["overall_health_score"]
     assert len(again["root_causes"]) == len(data["root_causes"])
+
+    # a weak outlet must carry full causal chains through the roundtrip
+    peek_files = sorted((ROOT / "output").glob("naturals-peek_*.json"))
+    assert peek_files
+    peek = report_from_dict(
+        json.loads(peek_files[-1].read_text(encoding="utf-8")))
+    assert peek.root_causes, "weak outlet must have root causes"
+    rc = peek.root_causes[0]
+    assert rc.chain and rc.evidence and rc.business_impact and rc.fixes
