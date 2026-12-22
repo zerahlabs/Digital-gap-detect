@@ -1,0 +1,11 @@
+{
+  "pages": {
+    "glowupsalon.in": "site.html",
+    "/robots.txt": "robots.txt",
+    "/sitemap.xml": "sitemap.xml",
+    "/services.html": "services.html",
+    "/gallery.html": "gallery.html",
+    "stylecraftsalon.in": "comp_style.html",
+    "urbanlooks.in": "comp_urban.html"
+  }
+}

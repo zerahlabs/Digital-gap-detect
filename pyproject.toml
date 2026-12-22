@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "salon-gap"
+version = "1.0.0"
+description = "Multi-agent digital gap detection for salons: digital health scores, hyperlocal SEO/AEO/GEO visibility and prioritised growth plans."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Zerah Labs" }]
+keywords = ["salon", "seo", "aeo", "geo", "local-seo", "digital-audit", "agents"]
+dependencies = []            # stdlib-only by design: no runtime dependencies
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+salon-gap = "salon_gap.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["salon_gap*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

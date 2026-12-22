@@ -1,0 +1,15 @@
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# --- generated reports (regenerate with `python -m salon_gap run`) ---
+output/
+
+# --- editors / OS ---
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,10 @@
+{
+  "pages": {
+    "stylecraftsalon.in": "site.html",
+    "/robots.txt": "robots.txt",
+    "/sitemap.xml": "sitemap.xml",
+    "/llms.txt": "llms.txt",
+    "/services.html": "services.html",
+    "glowupsalon.in": "comp_glow.html"
+  }
+}
