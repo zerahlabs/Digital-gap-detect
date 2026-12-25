@@ -1,0 +1,54 @@
+{
+  "our_ads": {
+    "google_ads_active": false,
+    "meta_ads_active": false,
+    "conversion_tracking_confirmed": false,
+    "brand_keywords_defended": false,
+    "creative_last_updated_days": 400
+  },
+  "our_monthly_est_spend_band": "\u20b90",
+  "competitor_monthly_est_spend": {
+    "Green Trends": 42000,
+    "Looks Salon": 21000
+  },
+  "google_serp_paid": [
+    {
+      "keyword": "naturals salon T. Nagar",
+      "advertiser": "Green Trends",
+      "advertiser_is_our_brand": false,
+      "slot": 1
+    },
+    {
+      "keyword": "salon in T. Nagar",
+      "advertiser": "Looks Salon",
+      "advertiser_is_our_brand": false,
+      "slot": 2
+    }
+  ],
+  "meta_competitors": [
+    {
+      "name": "Green Trends",
+      "campaigns": 4,
+      "angles": [
+        "offer",
+        "first-visit"
+      ]
+    },
+    {
+      "name": "Looks Salon",
+      "campaigns": 2,
+      "angles": [
+        "combo",
+        "party"
+      ]
+    }
+  ],
+  "justdial": {
+    "sponsored": true,
+    "sponsored_competitors": [
+      "Green Trends",
+      "Looks Salon"
+    ]
+  },
+  "gbp_offer_posts_30d": 0
+}

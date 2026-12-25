@@ -1,0 +1,19 @@
+{
+  "pages": {
+    "www.naturalsalon.com/indiranagar": "site.html",
+    "www.naturalsalon.com/indiranagar/": "site.html",
+    "/indiranagar": "site.html",
+    "/prices.html": "prices.html",
+    "/indiranagar/prices.html": "prices.html",
+    "/robots.txt": "robots.txt",
+    "/sitemap.xml": "sitemap.xml",
+    "greentrends.in": "greentrends.html",
+    "toniandguy.in": "toniandguy.html",
+    "looksalon.in": "looksalon.html",
+    "/faq.html": "faq.html",
+    "/indiranagar/faq.html": "faq.html",
+    "/areas.html": "areas.html",
+    "/indiranagar/areas.html": "areas.html",
+    "/llms.txt": "llms.txt"
+  }
+}

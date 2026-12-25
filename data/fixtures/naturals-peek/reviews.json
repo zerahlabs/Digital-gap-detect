@@ -1,0 +1,30 @@
+{
+  "platforms": {
+    "google": {
+      "rating": 3.8,
+      "count": 74
+    },
+    "justdial": {
+      "rating": 3.6,
+      "count": 31
+    }
+  },
+  "response_rate_pct": 31,
+  "review_velocity_per_month": 3,
+  "unanswered_count": 62,
+  "competitor_avg_rating": 4.3,
+  "themes": {
+    "positive": [
+      "cheap cuts"
+    ],
+    "negative": [
+      "hygiene",
+      "staff behaviour",
+      "no products"
+    ]
+  },
+  "review_generation": {
+    "whatsapp_sequence": false,
+    "qr_at_billing": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "our_ads": {
+    "google_ads_active": false,
+    "meta_ads_active": false,
+    "conversion_tracking_confirmed": false,
+    "brand_keywords_defended": false,
+    "creative_last_updated_days": 900
+  },
+  "our_monthly_est_spend_band": "\u20b90",
+  "competitor_monthly_est_spend": {
+    "Green Trends": 18000
+  },
+  "google_serp_paid": [
+    {
+      "keyword": "salon near Anna Nagar",
+      "advertiser": "Green Trends",
+      "advertiser_is_our_brand": false,
+      "slot": 1
+    }
+  ],
+  "meta_competitors": [
+    {
+      "name": "Green Trends",
+      "campaigns": 2,
+      "angles": [
+        "offer"
+      ]
+    }
+  ],
+  "justdial": {
+    "sponsored": true,
+    "sponsored_competitors": [
+      "Green Trends"
+    ]
+  },
+  "gbp_offer_posts_30d": 0
+}

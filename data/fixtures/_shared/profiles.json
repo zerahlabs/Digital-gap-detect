@@ -1,0 +1,29 @@
+{
+  "greentrends.in": {
+    "brand": "Green Trends",
+    "positioning": "value franchise",
+    "price_index": 0.92,
+    "outlets": 450,
+    "rating": 4.3,
+    "weakness": "generic interiors, slow weekend service",
+    "ad_intensity": "high"
+  },
+  "toniandguy.in": {
+    "brand": "Toni&Guy",
+    "positioning": "premium unisex",
+    "price_index": 1.35,
+    "outlets": 90,
+    "rating": 4.5,
+    "weakness": "premium pricing deters walk-ins",
+    "ad_intensity": "medium"
+  },
+  "looksalon.in": {
+    "brand": "Looks Salon",
+    "positioning": "mid-market grooming",
+    "price_index": 1.05,
+    "outlets": 150,
+    "rating": 4.2,
+    "weakness": "inconsistent quality across outlets",
+    "ad_intensity": "medium"
+  }
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.naturalsalon.com/indiranagar/sitemap.xml

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://stylecraftsalon.in/sitemap.xml

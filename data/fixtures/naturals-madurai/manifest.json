@@ -1,0 +1,14 @@
+{
+  "pages": {
+    "www.naturalsalon.com/madurai": "site.html",
+    "www.naturalsalon.com/madurai/": "site.html",
+    "/madurai": "site.html",
+    "/prices.html": "prices.html",
+    "/madurai/prices.html": "prices.html",
+    "/robots.txt": "robots.txt",
+    "/sitemap.xml": "sitemap.xml",
+    "greentrends.in": "greentrends.html",
+    "toniandguy.in": "toniandguy.html",
+    "looksalon.in": "looksalon.html"
+  }
+}
